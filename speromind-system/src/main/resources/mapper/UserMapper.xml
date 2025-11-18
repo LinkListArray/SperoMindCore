@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.speromind.system.mapper.UserMapper">
+
+    <!-- 分页查询用户列表（包含角色和部门信息） -->
+    <select id="selectUserPage" resultType="com.speromind.system.entity.User">
+        SELECT u.*, d.name as deptName, p.name as positionName
+        FROM sys_user u
+        LEFT JOIN sys_dept d ON u.dept_id = d.id
+        LEFT JOIN sys_position p ON u.position_id = p.id
+        WHERE u.deleted = 0
+        <if test="username != null and username != ''">
+            AND u.username LIKE CONCAT('%', #{username}, '%')
+        </if>
+        <if test="nickname != null and nickname != ''">
+            AND u.nickname LIKE CONCAT('%', #{nickname}, '%')
+        </if>
+        <if test="phone != null and phone != ''">
+            AND u.phone LIKE CONCAT('%', #{phone}, '%')
+        </if>
+        <if test="email != null and email != ''">
+            AND u.email LIKE CONCAT('%', #{email}, '%')
+        </if>
+        <if test="deptId != null">
+            AND u.dept_id = #{deptId}
+        </if>
+        <if test="status != null">
+            AND u.status = #{status}
+        </if>
+        ORDER BY u.create_time DESC
+    </select>
+
+    <!-- 根据用户名查询用户 -->
+    <select id="selectByUsername" resultType="com.speromind.system.entity.User">
+        SELECT * FROM sys_user 
+        WHERE username = #{username} AND deleted = 0
+    </select>
+
+    <!-- 根据用户ID查询用户角色列表 -->
+    <select id="selectRoleCodesByUserId" resultType="string">
+        SELECT r.role_code FROM sys_role r
+        INNER JOIN sys_user_role ur ON r.id = ur.role_id
+        WHERE ur.user_id = #{userId} AND r.deleted = 0 AND r.status = 1
+    </select>
+
+    <!-- 根据用户ID查询用户权限列表 -->
+    <select id="selectPermissionCodesByUserId" resultType="string">
+        SELECT DISTINCT m.permission_code FROM sys_menu m
+        INNER JOIN sys_role_menu rm ON m.id = rm.menu_id
+        INNER JOIN sys_user_role ur ON rm.role_id = ur.role_id
+        WHERE ur.user_id = #{userId} 
+        AND m.deleted = 0 AND m.status = 1
+        AND m.permission_code IS NOT NULL AND m.permission_code != ''
+    </select>
+
+    <!-- 保存用户角色关联 -->
+    <insert id="insertUserRoles">
+        INSERT INTO sys_user_role (user_id, role_id)
+        VALUES
+        <foreach collection="roleIds" item="roleId" separator=",">
+            (#{userId}, #{roleId})
+        </foreach>
+    </insert>
+
+    <!-- 删除用户角色关联 -->
+    <delete id="deleteUserRoles">
+        DELETE FROM sys_user_role WHERE user_id = #{userId}
+    </delete>
+
+</mapper>

@@ -1,0 +1,16 @@
+com/speromind/system/entity/RoleMenu.class
+com/speromind/system/service/RoleService.class
+com/speromind/system/mapper/MenuMapper.class
+com/speromind/system/service/impl/UserServiceImpl.class
+com/speromind/system/service/impl/UserServiceImpl$UserConverter.class
+com/speromind/system/entity/Menu.class
+com/speromind/system/mapper/RoleMapper.class
+com/speromind/system/service/MenuService.class
+com/speromind/system/entity/UserRole.class
+com/speromind/system/entity/Role.class
+com/speromind/system/entity/Dept.class
+com/speromind/system/entity/Position.class
+com/speromind/system/service/impl/UserServiceImpl$UserConverterImpl.class
+com/speromind/system/entity/User.class
+com/speromind/system/service/UserService.class
+com/speromind/system/mapper/UserMapper.class

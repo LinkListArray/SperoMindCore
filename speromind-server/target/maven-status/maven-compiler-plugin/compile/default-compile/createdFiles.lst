@@ -1,0 +1,4 @@
+com/speromind/server/SperoMindApplication.class
+com/speromind/server/config/DataSourceConfig.class
+com/speromind/server/controller/TestController.class
+com/speromind/server/controller/HealthController.class

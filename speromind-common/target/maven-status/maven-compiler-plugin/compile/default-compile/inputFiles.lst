@@ -1,0 +1,9 @@
+/Users/wanglu/projects/SperoMind/mind-core/speromind-common/src/main/java/com/speromind/common/config/GlobalExceptionHandler.java
+/Users/wanglu/projects/SperoMind/mind-core/speromind-common/src/main/java/com/speromind/common/config/MybatisPlusConfig.java
+/Users/wanglu/projects/SperoMind/mind-core/speromind-common/src/main/java/com/speromind/common/model/PageResult.java
+/Users/wanglu/projects/SperoMind/mind-core/speromind-common/src/main/java/com/speromind/common/utils/QueryWrapperUtils.java
+/Users/wanglu/projects/SperoMind/mind-core/speromind-common/src/main/java/com/speromind/common/model/BaseEntity.java
+/Users/wanglu/projects/SperoMind/mind-core/speromind-common/src/main/java/com/speromind/common/model/BaseQuery.java
+/Users/wanglu/projects/SperoMind/mind-core/speromind-common/src/main/java/com/speromind/common/model/Result.java
+/Users/wanglu/projects/SperoMind/mind-core/speromind-common/src/main/java/com/speromind/common/enums/ErrorCode.java
+/Users/wanglu/projects/SperoMind/mind-core/speromind-common/src/main/java/com/speromind/common/exception/BusinessException.java

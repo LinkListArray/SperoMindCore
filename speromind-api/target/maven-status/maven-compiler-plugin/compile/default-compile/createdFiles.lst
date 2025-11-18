@@ -1,0 +1,12 @@
+com/speromind/api/dto/UserQueryDTO.class
+com/speromind/api/vo/RoleVO.class
+com/speromind/api/dto/UserCreateDTO.class
+com/speromind/api/vo/MenuVO.class
+com/speromind/api/vo/MenuVO$MetaVO.class
+com/speromind/api/vo/UserInfoVO.class
+com/speromind/api/vo/UserInfoVO$PositionVO.class
+com/speromind/api/vo/UserInfoVO$DeptVO.class
+com/speromind/api/dto/UserUpdateDTO.class
+com/speromind/api/vo/LoginVO.class
+com/speromind/api/vo/UserVO.class
+com/speromind/api/dto/LoginDTO.class

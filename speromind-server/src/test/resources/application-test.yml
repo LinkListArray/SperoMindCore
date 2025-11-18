@@ -1,0 +1,87 @@
+spring:
+  application:
+    name: speromind-server-test
+  
+  # 测试数据源配置 (HikariCP)
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/speromind_test?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 30000
+      pool-name: SperoMindHikariPool-Test
+  
+  # Redis测试配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      database: 1  # 使用不同的数据库
+      timeout: 5s
+      lettuce:
+        pool:
+          max-active: 2
+          max-wait: -1ms
+          max-idle: 2
+          min-idle: 0
+  
+  # Flyway测试配置
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: false
+
+# MyBatis Plus测试配置
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.speromind.system.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+    jdbc-type-for-null: 'null'
+  global-config:
+    db-config:
+      id-type: ASSIGN_ID
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# JWT测试配置
+jwt:
+  secret: speromind-test-jwt-secret-key-for-unit-testing
+  access-token-expiration: 3600  # 1小时
+  refresh-token-expiration: 7200  # 2小时
+  issuer: speromind-test
+
+# SpringDoc测试配置
+springdoc:
+  api-docs:
+    enabled: false  # 测试环境禁用API文档
+  swagger-ui:
+    enabled: false
+
+# Actuator测试配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+# 日志测试配置
+logging:
+  level:
+    com.speromind: debug
+    org.springframework.security: warn
+    com.baomidou.mybatisplus: warn
+    org.springframework.web: warn
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
